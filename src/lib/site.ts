@@ -14,10 +14,10 @@ export const site = {
   languages: ["Bangla", "English"],
 
   social: {
-    github: "https://github.com/your-username",
-    linkedin: "https://linkedin.com/in/your-username",
+    github: "https://github.com/kaamrul",
+    linkedin: "https://linkedin.com/in/kaamrul",
     whatsapp: "https://wa.me/8801766247806",
-    calendly: "https://calendly.com/your-username/30min",
+    calendly: "https://calendly.com/kaamrul/30min",
   },
 
   assets: {
