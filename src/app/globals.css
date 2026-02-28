@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Light theme (default) */
+:root {
+  color-scheme: light;
+
+  --bg: #f6f7fb;
+  --card: rgba(255, 255, 255, 0.72);
+  --text: #0b1220;
+  --muted: rgba(11, 18, 32, 0.65);
+  --border: rgba(11, 18, 32, 0.10);
+
+  --accent1: #38bdf8; /* sky */
+  --accent2: #34d399; /* emerald */
+
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.10);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+
+/* Dark theme when [data-theme="dark"] */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #070A12;
+  --card: rgba(255, 255, 255, 0.03);
+  --text: #eef2ff;
+  --muted: rgba(238, 242, 255, 0.68);
+  --border: rgba(255, 255, 255, 0.10);
+
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  padding-top: 72px;
+}
+
+/* Utility-like classes (Tailwind দিয়ে use করবো) */
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.muted { color: var(--muted); }
+
+
+/* Premium background helpers */
+.gridFade {
+  background-image:
+    radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--accent1) 18%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 80% 25%, color-mix(in oklab, var(--accent2) 14%, transparent) 0%, transparent 45%),
+    linear-gradient(to right, color-mix(in oklab, var(--border) 85%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 85%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  background-position: center, center, center, center;
+}
+
+.glowRing {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 0 34px color-mix(in oklab, var(--accent1) 30%, transparent);
+}
+
+/* global.css */
+.scroll-slim::-webkit-scrollbar { width: 10px; }
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll-slim::-webkit-scrollbar-track { background: transparent; }
